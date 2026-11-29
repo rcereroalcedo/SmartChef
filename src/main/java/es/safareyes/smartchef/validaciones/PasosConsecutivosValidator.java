@@ -10,8 +10,8 @@ public class PasosConsecutivosValidator implements ConstraintValidator<PasosCons
 
     @Override
     public boolean isValid(List<PasoRequest> pasos, ConstraintValidatorContext contexto) {
-        if (pasos == null || pasos.isEmpty()) return true;   // de eso se encarga @NotEmpty
-        if (pasos.stream().anyMatch(p -> p == null || p.numero() == null)) return true;  // y de esto @NotNull
+        if (pasos == null || pasos.isEmpty()) return true;
+        if (pasos.stream().anyMatch(p -> p == null || p.numero() == null)) return true;
 
         List<Integer> numeros = pasos.stream().map(PasoRequest::numero).sorted().toList();
         for (int i = 0; i < numeros.size(); i++) {

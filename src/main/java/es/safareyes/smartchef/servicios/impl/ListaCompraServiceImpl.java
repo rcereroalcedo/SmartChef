@@ -63,11 +63,10 @@ public class ListaCompraServiceImpl implements ListaCompraService {
         List<RecetaIngrediente> lineasReceta =
                 recetaIngredienteRepository.findConIngredientes(List.of(receta.getId()));
 
-        // Lo que hay en casa (los caducados no cuentan)
         Map<Long, BigDecimal> enDespensa = despensaRepository.findNoCaducados(usuarioId, Fechas.hoy()).stream()
                 .collect(Collectors.toMap(d -> d.getIngrediente().getId(), Despensa::getCantidad, BigDecimal::add));
 
-        // Lo que falta, escalado a las raciones pedidas
+        // Ingredientes que faltan
         BigDecimal factor = BigDecimal.valueOf(request.raciones())
                 .divide(BigDecimal.valueOf(receta.getRaciones()), 6, RoundingMode.HALF_UP);
         Map<Ingrediente, BigDecimal> faltantes = new LinkedHashMap<>();
@@ -83,7 +82,6 @@ public class ListaCompraServiceImpl implements ListaCompraService {
             throw new ReglaNegocioException("Ya tienes en la despensa todos los ingredientes de esta receta");
         }
 
-        // Solo una lista abierta por persona: se reutiliza si existe
         ListaCompra lista = listaCompraRepository
                 .findFirstByUsuarioIdAndEstado(usuarioId, EstadoListaCompra.ABIERTA)
                 .orElseGet(() -> {
@@ -95,13 +93,12 @@ public class ListaCompraServiceImpl implements ListaCompraService {
 
         faltantes.forEach((ingrediente, cantidad) -> sumarALista(lista, ingrediente, cantidad));
 
-        ListaCompra guardada = listaCompraRepository.saveAndFlush(lista);   // flush: así las líneas nuevas ya tienen id
+        ListaCompra guardada = listaCompraRepository.saveAndFlush(lista);
         log.info("Usuario {} añade {} ingredientes de la receta {} a su lista {}",
                 usuarioId, faltantes.size(), receta.getId(), guardada.getId());
         return listaCompraMapper.toResponse(guardada);
     }
 
-    /** RN-06: lo comprado pasa a la despensa y la lista queda CERRADA. */
     @Override
     @Transactional
     public ListaCompraResponse cerrar(Long listaId, Long usuarioId, CerrarListaRequest request) {

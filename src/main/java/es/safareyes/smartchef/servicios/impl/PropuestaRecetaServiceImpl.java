@@ -49,16 +49,13 @@ public class PropuestaRecetaServiceImpl implements PropuestaRecetaService {
         Usuario usuario = usuarioRepository.findById(usuarioId)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el usuario con id " + usuarioId));
 
-        // 1. Ingredientes con los que se cuenta: los indicados o, si no, la despensa sin caducados (RN-04)
         Set<Long> disponibles = ingredientesDisponibles(usuarioId, request);
         if (disponibles.isEmpty()) {
             return List.of();
         }
 
-        // 2. Preferencias: las de la petición o, si no vienen, las del perfil (RN-03)
         Set<TipoPreferencia> preferencias = preferenciasAplicables(usuario, request);
 
-        // 3. Recetas de las que se tiene más de la mitad de los ingredientes
         List<CoincidenciaView> coincidencias = recetaIngredienteRepository.buscarCoincidencias(disponibles);
         if (coincidencias.isEmpty()) {
             return List.of();
@@ -71,7 +68,6 @@ public class PropuestaRecetaServiceImpl implements PropuestaRecetaService {
                 .findConIngredientes(ids).stream()
                 .collect(Collectors.groupingBy(ri -> ri.getReceta().getId()));
 
-        // 4. Armar cada propuesta indicando lo que falta
         List<RecetaPropuestaResponse> propuestas = new ArrayList<>();
         for (Long id : ids) {
             Receta receta = recetas.get(id);
@@ -91,7 +87,6 @@ public class PropuestaRecetaServiceImpl implements PropuestaRecetaService {
             propuestas.add(propuestaMapper.toPropuesta(receta, new Coincidencia(porcentaje, tengo, total, faltan)));
         }
 
-        // 5. Primero las que más ingredientes tienen
         propuestas.sort(Comparator.comparingInt(RecetaPropuestaResponse::porcentajeCoincidencia).reversed()
                 .thenComparingInt(r -> r.faltan().size())
                 .thenComparing(RecetaPropuestaResponse::nombre));

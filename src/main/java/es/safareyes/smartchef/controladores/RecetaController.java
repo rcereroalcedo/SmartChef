@@ -24,7 +24,6 @@ import java.net.URI;
 @RequiredArgsConstructor
 public class RecetaController {
 
-    // Temporal: se sustituye por el usuario del token JWT en la fase de seguridad
     private static final String CABECERA_USUARIO = "X-Usuario-Id";
 
     private final RecetaService recetaService;
@@ -59,7 +58,7 @@ public class RecetaController {
         RecetaDetalleResponse creada = recetaService.crear(request, usuarioId);
         URI ubicacion = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}").buildAndExpand(creada.id()).toUri();
-        return ResponseEntity.created(ubicacion).body(creada);   // 201 + cabecera Location
+        return ResponseEntity.created(ubicacion).body(creada);
     }
 
     @PutMapping("/{id}")

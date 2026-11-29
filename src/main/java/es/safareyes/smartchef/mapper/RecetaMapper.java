@@ -50,11 +50,11 @@ public interface RecetaMapper {
     // ---------- Request -> Entidad ----------
 
     @Mapping(target = "id", ignore = true)
-    @Mapping(target = "calorias", ignore = true)      // se calcula desde los ingredientes
-    @Mapping(target = "activa", ignore = true)        // nace activa
-    @Mapping(target = "autor", ignore = true)         // lo pone el servicio
-    @Mapping(target = "fotos", ignore = true)         // se suben aparte
-    @Mapping(target = "ingredientes", ignore = true)  // el servicio busca cada Ingrediente por id
+    @Mapping(target = "calorias", ignore = true)
+    @Mapping(target = "activa", ignore = true)
+    @Mapping(target = "autor", ignore = true)
+    @Mapping(target = "fotos", ignore = true)
+    @Mapping(target = "ingredientes", ignore = true)
     Receta toEntity(RecetaRequest request);
 
     // ---------- Actualización parcial ----------
@@ -65,7 +65,7 @@ public interface RecetaMapper {
     @Mapping(target = "activa", ignore = true)
     @Mapping(target = "autor", ignore = true)
     @Mapping(target = "fotos", ignore = true)
-    @Mapping(target = "pasos", ignore = true)         // las listas las reemplaza el servicio
+    @Mapping(target = "pasos", ignore = true)
     @Mapping(target = "ingredientes", ignore = true)
     void actualizar(RecetaActualizarRequest request, @MappingTarget Receta receta);
 

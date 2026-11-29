@@ -19,8 +19,8 @@ public interface RegistroComidaMapper {
     List<RegistroComidaResponse> toResponseList(List<RegistroComida> registros);
 
     @Mapping(target = "id", ignore = true)
-    @Mapping(target = "usuario", ignore = true)   // lo pone el servicio
-    @Mapping(target = "receta", ignore = true)    // lo pone el servicio
+    @Mapping(target = "usuario", ignore = true)
+    @Mapping(target = "receta", ignore = true)
     @Mapping(target = "tipo", ignore = true)
     RegistroComida toEntity(RegistroComidaRequest request);
 }

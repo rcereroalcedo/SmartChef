@@ -21,7 +21,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DespensaController {
 
-    // Temporal: se sustituye por el usuario del token JWT en la fase de seguridad
     private static final String CABECERA_USUARIO = "X-Usuario-Id";
 
     private final DespensaService despensaService;

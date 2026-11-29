@@ -12,6 +12,6 @@ public interface PasoMapper {
     PasoResponse toResponse(Paso paso);
 
     @Mapping(target = "id", ignore = true)
-    @Mapping(target = "receta", ignore = true)   // lo enlaza RecetaMapper al crear la receta
+    @Mapping(target = "receta", ignore = true)
     Paso toEntity(PasoRequest request);
 }

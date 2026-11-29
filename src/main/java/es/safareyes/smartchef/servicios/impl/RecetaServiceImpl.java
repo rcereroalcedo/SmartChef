@@ -100,7 +100,7 @@ public class RecetaServiceImpl implements RecetaService {
                 .orElseThrow(() -> noEncontrada(id));
         comprobarPermiso(receta, usuarioId);
 
-        recetaMapper.actualizar(request, receta);            // campos simples, solo los no nulos
+        recetaMapper.actualizar(request, receta);
         if (request.ingredientes() != null) {
             sustituirIngredientes(receta, request.ingredientes());
         }
@@ -120,7 +120,7 @@ public class RecetaServiceImpl implements RecetaService {
                 .orElseThrow(() -> noEncontrada(id));
         comprobarPermiso(receta, usuarioId);
 
-        receta.setActiva(false);                             // baja lógica
+        receta.setActiva(false);
         log.info("Receta {} retirada por el usuario {}", id, usuarioId);
     }
 

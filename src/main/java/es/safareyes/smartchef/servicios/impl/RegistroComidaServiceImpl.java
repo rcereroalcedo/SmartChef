@@ -49,7 +49,6 @@ public class RegistroComidaServiceImpl implements RegistroComidaService {
     private final IUsuarioRepository usuarioRepository;
     private final RegistroComidaMapper registroComidaMapper;
 
-    /** RN-07: un registro por día y momento, sin fechas futuras, con descuento opcional de la despensa. */
     @Override
     @Transactional
     public RegistroComidaResponse registrar(Long usuarioId, RegistroComidaRequest request) {
@@ -88,7 +87,6 @@ public class RegistroComidaServiceImpl implements RegistroComidaService {
         return registroComidaMapper.toResponse(guardado);
     }
 
-    /** La semana (lunes a domingo) que contiene la fecha, con las calorías de cada día. */
     @Override
     public SemanaResponse semana(Long usuarioId, LocalDate fecha) {
         usuarioRepository.findById(usuarioId)
@@ -119,7 +117,6 @@ public class RegistroComidaServiceImpl implements RegistroComidaService {
         return new SemanaResponse(lunes, domingo, caloriasSemana, dias);
     }
 
-    /** Resta lo gastado sin bajar de cero; si llega a cero, el ingrediente sale de la despensa. */
     private void descontarDeDespensa(Long usuarioId, Receta receta) {
         List<RecetaIngrediente> lineas = recetaIngredienteRepository.findConIngredientes(List.of(receta.getId()));
         for (RecetaIngrediente ri : lineas) {

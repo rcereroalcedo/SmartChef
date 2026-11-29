@@ -10,6 +10,5 @@ public interface DespensaService {
 
     List<DespensaResponse> listar(Long usuarioId);
 
-    /** Devuelve vacío cuando la cantidad es 0 y el ingrediente se elimina de la despensa. */
     Optional<DespensaResponse> guardar(Long usuarioId, Long ingredienteId, DespensaRequest request);
 }
