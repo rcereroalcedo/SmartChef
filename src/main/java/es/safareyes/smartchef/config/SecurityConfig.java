@@ -1,5 +1,7 @@
 package es.safareyes.smartchef.config;
 
+import es.safareyes.smartchef.security.JwtAuthenticationFilter;
+import es.safareyes.smartchef.security.JwtService;
 import es.safareyes.smartchef.security.UsuarioDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,6 +17,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
@@ -33,7 +36,9 @@ public class SecurityConfig {
 
     @Bean
     @Order(2)
-    SecurityFilterChain cadenaApi(HttpSecurity http) throws Exception {
+    SecurityFilterChain cadenaApi(HttpSecurity http,
+                                  JwtService jwtService,
+                                  UsuarioDetailsService usuarioDetailsService) throws Exception {
         return http
                 .securityMatcher("/api/**")
                 .csrf(csrf -> csrf.disable())
@@ -54,6 +59,9 @@ public class SecurityConfig {
                                 "/api/v1/colecciones/**", "/api/v1/registros/**").hasRole("USUARIO")
                         .requestMatchers("/api/v1/informes/**").hasAnyRole("ADMIN", "CHEF")
                         .anyRequest().authenticated())
+                .addFilterBefore(
+                        new JwtAuthenticationFilter(jwtService, usuarioDetailsService),
+                        UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
 
