@@ -49,4 +49,8 @@ public class JwtService {
     public Jwt validar(String token) {
         return decodificador.decode(token);
     }
+
+    public long getSegundosDeVida() {
+        return minutos * 60;
+    }
 }
