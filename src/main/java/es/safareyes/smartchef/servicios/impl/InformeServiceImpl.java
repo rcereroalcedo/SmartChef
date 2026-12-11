@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,6 +29,7 @@ public class InformeServiceImpl implements InformeService {
     private final IColeccionRepository coleccionRepository;
 
     @Override
+    @PreAuthorize("hasAnyRole('ADMIN', 'CHEF')")
     public InformeRecetasPopularesResponse recetasPopulares(LocalDate desde, LocalDate hasta) {
         LocalDate fin = hasta != null ? hasta : Fechas.hoy();
         LocalDate inicio = desde != null ? desde : fin.minusDays(DIAS_POR_DEFECTO);
