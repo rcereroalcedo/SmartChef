@@ -27,6 +27,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -45,7 +46,6 @@ import java.util.stream.Collectors;
 @Transactional(readOnly = true)
 public class RecetaServiceImpl implements RecetaService {
 
-    // RN-02
     private static final int TIEMPO_RAPIDO_MAX = 30;
     private static final BigDecimal COSTE_ECONOMICO_MAX = new BigDecimal("2.50");
 
@@ -80,6 +80,7 @@ public class RecetaServiceImpl implements RecetaService {
 
     @Override
     @Transactional
+    @PreAuthorize("hasRole('CHEF')")
     public RecetaDetalleResponse crear(RecetaRequest request, Long autorId) {
         Usuario autor = buscarUsuario(autorId);
 

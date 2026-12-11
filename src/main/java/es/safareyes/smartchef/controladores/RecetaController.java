@@ -16,6 +16,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import es.safareyes.smartchef.security.UsuarioDetails;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 
 import java.net.URI;
 
@@ -23,8 +25,6 @@ import java.net.URI;
 @RequestMapping("/api/v1/recetas")
 @RequiredArgsConstructor
 public class RecetaController {
-
-    private static final String CABECERA_USUARIO = "X-Usuario-Id";
 
     private final RecetaService recetaService;
 
@@ -53,9 +53,9 @@ public class RecetaController {
     @PostMapping
     public ResponseEntity<RecetaDetalleResponse> crear(
             @Valid @RequestBody RecetaRequest request,
-            @RequestHeader(CABECERA_USUARIO) Long usuarioId) {
+            @AuthenticationPrincipal UsuarioDetails quien) {
 
-        RecetaDetalleResponse creada = recetaService.crear(request, usuarioId);
+        RecetaDetalleResponse creada = recetaService.crear(request, quien.usuario().getId());
         URI ubicacion = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}").buildAndExpand(creada.id()).toUri();
         return ResponseEntity.created(ubicacion).body(creada);
@@ -65,14 +65,14 @@ public class RecetaController {
     public RecetaDetalleResponse actualizar(
             @PathVariable Long id,
             @Valid @RequestBody RecetaActualizarRequest request,
-            @RequestHeader(CABECERA_USUARIO) Long usuarioId) {
-        return recetaService.actualizar(id, request, usuarioId);
+            @AuthenticationPrincipal UsuarioDetails quien) {
+        return recetaService.actualizar(id, request, quien.usuario().getId());
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void retirar(@PathVariable Long id,
-                        @RequestHeader(CABECERA_USUARIO) Long usuarioId) {
-        recetaService.retirar(id, usuarioId);
+                        @AuthenticationPrincipal UsuarioDetails quien) {
+        recetaService.retirar(id, quien.usuario().getId());
     }
 }
